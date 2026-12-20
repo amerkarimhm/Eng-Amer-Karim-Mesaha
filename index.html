@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساحة — حاسبة مساحة قطعة أرض بالقيراط والفدان · Eng Amer Karim · AK125</title>
+<meta name="description" content="مساحة: حاسبة مساحة قطعة الأرض من Eng Amer Karim (AK125). تدخل أطوال الأضلاع والقطر، وتطلع المساحة بالمتر المربع والقيراط والفدان مع رسم للقطعة بالنِسَب الحقيقية.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#0f1b17">
+<meta property="og:title" content="مساحة — حاسبة مساحة قطعة أرض · Eng Amer Karim · AK125">
+<meta property="og:description" content="الأضلاع والقطر → المساحة بالقيراط والفدان، ورسم للقطعة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f1b17'/%3E%3Cpath d='M24 74L38 28l38 10-8 40z' fill='none' stroke='%234ade80' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "مساحة — حاسبة مساحة قطعة أرض",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ar",
+  "author": { "@type": "Person", "name": "Eng Amer Karim", "identifier": "AK125" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0f1b17; --bg2:#142420; --card:#182b26; --line:#26403a;
+  --ink:#eafaf2; --dim:#9dbdb1; --green:#4ade80; --green2:#a7f3c6;
+  --sand:#e8d9a8; --blue:#60a5fa; --r:16px;
+  --mono:"Consolas","SF Mono",ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Kufi Arabic",sans-serif;
+  background:radial-gradient(1000px 600px at 80% -8%,#1a3a2f 0%,var(--bg) 58%) fixed}
+h1,h2,h3{margin:0 0 .5em;line-height:1.28;font-weight:800;letter-spacing:-.3px}
+p{margin:0 0 1em}
+a{color:var(--green2);text-decoration:none;border-bottom:1px dashed rgba(167,243,198,.35)}
+a:hover{color:#fff;border-bottom-color:#fff}
+.wrapm2{width:min(1080px,92vw);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--green);color:#08210f;padding:8px 14px;border-radius:10px;z-index:99}
+.skip:focus{inset-inline-start:12px}
+
+header.site{position:sticky;top:0;z-index:60;background:rgba(15,27,23,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbarm2{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--ink);border:0}
+.brand .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--green),#1c8b4b);color:#08210f;
+  display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 6px 18px rgba(74,222,128,.22)}
+.brand small{display:block;font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.4px}
+nav.mainnav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav.mainnav a{font-size:13.5px;color:var(--dim);padding:7px 11px;border-radius:9px;border:0;font-weight:600}
+nav.mainnav a:hover{background:#1d332c;color:var(--ink)}
+.sndbtn{background:#1d332c;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:13px;cursor:pointer;font-family:inherit}
+.sndbtn[aria-pressed="true"]{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.45);color:#c9ffdd}
+
+.hero{position:relative;overflow:hidden;padding:46px 0 24px}
+.hero .gl{position:absolute;inset-inline-start:-130px;top:-150px;width:490px;height:490px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,222,128,.14),transparent 66%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:30px;align-items:center;position:relative}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--green2);
+  background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.28);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pm2 2.4s infinite}
+@keyframes pm2{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}70%{box-shadow:0 0 0 11px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(28px,4.2vw,45px)}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lead{font-size:clamp(15px,1.7vw,17px);color:var(--dim);max-width:52ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:12px;font-weight:800;font-size:14.5px;
+  border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,background .15s}
+.btn.primary{background:linear-gradient(140deg,var(--green),#1c8b4b);color:#08210f;box-shadow:0 10px 26px rgba(74,222,128,.2)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{background:#1d332c;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:#244036}
+
+/* scene: plot */
+.scenem2{position:relative;height:300px;display:grid;place-items:center}
+.plot{width:250px;height:250px;position:relative}
+.plot svg{width:100%;height:100%;overflow:visible}
+.plot .edge{stroke:var(--green);stroke-width:3;fill:none;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;animation:draw 6s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:520}45%{stroke-dashoffset:0}80%{stroke-dashoffset:0}100%{stroke-dashoffset:-520}}
+.plot .diag{stroke:rgba(232,217,168,.5);stroke-width:1.5;stroke-dasharray:5 5;fill:none}
+.plot .fillp{fill:rgba(74,222,128,.09)}
+.plot .dot{fill:var(--sand)}
+.scenem2 .cd{position:absolute;font-family:var(--mono);font-size:12px;font-weight:800;background:#182b26;border:1px solid var(--line);
+  padding:4px 9px;border-radius:8px;color:var(--green2);animation:bobm2 5s ease-in-out infinite}
+.scenem2 .c1{top:10px;inset-inline-end:2px}
+.scenem2 .c2{bottom:22px;inset-inline-start:0;animation-delay:1.3s;color:var(--sand)}
+@keyframes bobm2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+section{padding:40px 0;scroll-margin-top:78px}
+.sec-head{max-width:66ch;margin-bottom:20px}
+.sec-head .kicker{font-size:12.5px;font-weight:900;color:var(--sand);letter-spacing:1px;margin-bottom:6px}
+.sec-head h2{font-size:clamp(21px,2.9vw,30px)}
+.sec-head p{color:var(--dim);margin:0;font-size:15px}
+/* calculator */
+.calcbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.modes{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.mbtn{background:#182b26;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-family:inherit;font-size:13.5px;
+  font-weight:800;color:var(--dim);cursor:pointer}
+.mbtn.on{background:var(--green);border-color:var(--green);color:#08210f}
+.mbtn:hover:not(.on){border-color:var(--green);color:var(--green2)}
+.sides{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:11.5px;color:var(--dim);font-weight:900}
+.fld input{background:#0d1a16;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 11px;
+  font-family:var(--mono);font-size:17px;font-weight:800;text-align:center;width:100%}
+.fld input:focus{outline:2px solid rgba(74,222,128,.4);border-color:var(--green)}
+.fld.off{opacity:.35;pointer-events:none}
+.hintline{font-size:12.5px;color:var(--dim);margin:12px 0 0}
+.hintline b{color:var(--sand);font-family:var(--mono)}
+
+.resgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:18px}
+.rbox{background:#0d1a16;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center}
+.rbox .l{font-size:11.5px;color:var(--dim);font-weight:900}
+.rbox .v{font-family:var(--mono);font-size:clamp(19px,2.9vw,27px);font-weight:900;color:var(--green2);margin-top:4px}
+.rbox.q .v{color:var(--sand)}
+.rbox.f .v{color:var(--blue)}
+.rbox .s{font-size:11.5px;color:var(--dim);margin-top:3px;font-weight:700}
+.errbox{margin-top:14px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);color:#fecaca;
+  border-radius:11px;padding:11px 14px;font-size:13.5px;font-weight:700;display:none}
+.errbox.on{display:block}
+
+/* drawing */
+.drawbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.drawbox h3{font-size:15px;margin:0 0 4px}
+.drawbox .hint{font-size:12.5px;color:var(--dim);margin:0 0 10px}
+.stage2{height:280px;background:repeating-linear-gradient(45deg,rgba(74,222,128,.03) 0 10px,transparent 10px 20px);
+  border:1px dashed var(--line);border-radius:11px;display:grid;place-items:center;overflow:hidden}
+.stage2 svg{max-width:100%;max-height:100%}
+
+/* guide/about */
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.gitem .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:900;
+  background:rgba(74,222,128,.12);color:var(--green);margin-bottom:12px}
+.gitem h3{font-size:15.5px;margin:0 0 6px}
+.gitem p{margin:0;font-size:13.5px;color:var(--dim)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.about .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.about ul{margin:0;padding-inline-start:20px;color:var(--dim);font-size:14px}
+.about li{margin-bottom:8px}
+.about li b{color:var(--ink)}
+kbd{background:#0d1a16;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:12px;font-family:var(--mono);color:var(--green2)}
+
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:26px 0 34px;background:#0b1512}
+.fgrid{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .fname{font-weight:900;font-size:15px}
+footer .fname b{color:var(--green)}
+footer .fmeta{font-size:12.5px;color:var(--dim)}
+footer nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.toastm2{position:fixed;inset-inline:0;bottom:22px;margin-inline:auto;width:max-content;max-width:90vw;background:#1d332c;
+  border:1px solid var(--line);color:var(--ink);padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:700;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateY(14px);transition:.25s;z-index:90;pointer-events:none}
+.toastm2.on{opacity:1;transform:translateY(0)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:16px}
+  .scenem2{height:230px;order:-1}
+  .sides{grid-template-columns:repeat(2,1fr)}
+  .resgrid{grid-template-columns:1fr}
+  .guide{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  nav.mainnav a{padding:6px 8px;font-size:12.5px}
+  .stage2{height:220px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">تخطَّ إلى الحاسبة</a>
+<header class="site">
+  <div class="wrapm2 topbarm2">
+    <a class="brand" href="#top">
+      <span class="mark">AK</span>
+      <span>Eng Amer Karim<span><small>AK125 · مساحة</small></span></span>
+    </a>
+    <nav class="mainnav">
+      <a href="#calc">الحاسبة</a>
+      <a href="#draw">الرسم</a>
+      <a href="#guide">القواعد</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="sndbtn" id="sndBtn" aria-pressed="false" title="تشغيل أو كتم الصوت">🔇 الصوت</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="gl"></div>
+  <div class="wrapm2 hero-grid">
+    <div>
+      <span class="tag"><span class="pdot"></span> أضلاع + قطر = مساحة بالقيراط والفدان</span>
+      <h1>قطعة الأرض،<br><em>مساحتها بالقيراط</em></h1>
+      <p class="lead">اكتب أطوال الأضلاع والقطر اللي قسته، والصفحة تحسب المساحة بالمتر المربع والقيراط والفدان، وترسملك شكل القطعة بالنِسَب الحقيقية عشان تتأكد إن الأرقام منطقية.</p>
+      <div class="cta">
+        <a class="btn primary" href="#calc">احسب المساحة ↓</a>
+        <a class="btn ghost" href="#guide">طريقة الحساب</a>
+      </div>
+    </div>
+    <div class="scenem2" aria-hidden="true">
+      <div class="plot">
+        <svg viewBox="0 0 250 250" role="img" aria-label="رسم قطعة أرض">
+          <polygon class="fillp" points="40,200 60,70 205,60 190,190"/>
+          <polygon class="edge" points="40,200 60,70 205,60 190,190"/>
+          <line class="diag" x1="40" y1="200" x2="205" y2="60"/>
+          <circle class="dot" cx="40" cy="200" r="4"/><circle class="dot" cx="60" cy="70" r="4"/>
+          <circle class="dot" cx="205" cy="60" r="4"/><circle class="dot" cx="190" cy="190" r="4"/>
+        </svg>
+      </div>
+      <div class="cd c1">20 × 30 م</div>
+      <div class="cd c2">= 600 م²</div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrapm2">
+    <div class="sec-head">
+      <div class="kicker">الحاسبة</div>
+      <h2>أطوال القطعة</h2>
+      <p>كل الأطوال بالمتر. للقطعة الرباعية لازم تدخل الأربع أضلاع + قطر واحد على الأقل (المسافة بين راسين متقابلين).</p>
+    </div>
+
+    <div class="calcbox">
+      <div class="modes" id="modes">
+        <button class="mbtn on" data-mode="quad" type="button">قطعة رباعية (4 أضلاع)</button>
+        <button class="mbtn" data-mode="tri" type="button">قطعة مثلثة (3 أضلاع)</button>
+      </div>
+
+      <div class="sides">
+        <div class="fld"><label for="sa">الضلع 1</label><input id="sa" type="text" inputmode="decimal" value="20"></div>
+        <div class="fld"><label for="sb">الضلع 2</label><input id="sb" type="text" inputmode="decimal" value="30"></div>
+        <div class="fld"><label for="sc">الضلع 3</label><input id="sc" type="text" inputmode="decimal" value="20"></div>
+        <div class="fld" id="sdWrap"><label for="sd">الضلع 4</label><input id="sd" type="text" inputmode="decimal" value="30"></div>
+        <div class="fld" id="seWrap"><label for="se">القطر</label><input id="se" type="text" inputmode="decimal" value="36.0555"></div>
+      </div>
+
+      <p class="hintline" id="hintLine">القطر بيفصل القطعة لمثلثين، ومساحة كل مثلث بتتحسب بقانون هيرون.</p>
+
+      <div class="errbox" id="errBox"></div>
+
+      <div class="resgrid">
+        <div class="rbox"><div class="l">المساحة</div><div class="v" id="vM2">—</div><div class="s" id="vM2Sub">متر مربع</div></div>
+        <div class="rbox q"><div class="l">بالقيراط</div><div class="v" id="vQ">—</div><div class="s">1 قيراط = 175.035 م²</div></div>
+        <div class="rbox f"><div class="l">بالفدان</div><div class="v" id="vF">—</div><div class="s">1 فدان = 24 قيراط</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="draw">
+  <div class="wrapm2">
+    <div class="sec-head">
+      <div class="kicker">الرسم</div>
+      <h2>شكل القطعة بالنِسَب</h2>
+      <p>الرسم مبني على الأطوال اللي كتبتها، فلو الشكل طلع مش منطقي (زوايا غريبة) يبقى فيه قياس غلط.</p>
+    </div>
+    <div class="drawbox">
+      <h3 id="drawTitle">القطعة</h3>
+      <p class="hint" id="drawHint">الخط الأخضر = الأضلاع، والخط المنقّط = القطر.</p>
+      <div class="stage2" id="stage2"></div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrapm2">
+    <div class="sec-head">
+      <div class="kicker">القواعد</div>
+      <h2>الحساب بيتعمل إزاي</h2>
+      <p>مفيش أرقام مخفية — دي المعادلات اللي في الكود.</p>
+    </div>
+    <div class="guide">
+      <div class="gitem"><div class="ic">۱</div><h3>قانون هيرون</h3><p>مساحة أي مثلث بأضلاعه: ن = (أ+ب+ج)÷2، والمساحة = جذر(ن(ن−أ)(ن−ب)(ن−ج)). القطعة الرباعية بتتقسم بقطرها لمثلثين.</p></div>
+      <div class="gitem"><div class="ic">۲</div><h3>الوحدات المصرية</h3><p>1 فدان = 4200.83 م² = 24 قيراط، و1 قيراط = 175.035 م² = 24 سهم. السهم ≈ 7.29 م².</p></div>
+      <div class="gitem"><div class="ic">۳</div><h3>شرط المثلث</h3><p>أي ضلع لازم يكون أصغر من مجموع الضلعين التانيين وأكبر من الفرق بينهم — غير كده الشكل مستحيل والحاسبة بتقولك.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrapm2">
+    <div class="sec-head">
+      <div class="kicker">عن المشروع</div>
+      <h2>ليه «مساحة»؟</h2>
+      <p>لأن مساحة الأرض بتتحسب بالقيراط في العقود والميراث، والغلط فيها بيكلّف كتير.</p>
+    </div>
+    <div class="about">
+      <div class="box">
+        <h3 style="font-size:16px">إيه اللي جواه</h3>
+        <ul>
+          <li><b>رباعي أو مثلث</b> — حسب شكل القطعة.</li>
+          <li><b>3 وحدات</b> — متر مربع، قيراط، فدان.</li>
+          <li><b>رسم حقيقي</b> — شكل القطعة بنِسَب أطوالها.</li>
+          <li><b>تنبيه للقياسات المستحيلة</b> — مش هيديك رقم غلط من غير ما يقولك.</li>
+          <li><b>مفيش سيرفر</b> — كل الحساب في المتصفح.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 style="font-size:16px">اختصارات</h3>
+        <ul>
+          <li><kbd>Q</kbd> / <kbd>T</kbd> — رباعي / مثلث.</li>
+          <li><kbd>R</kbd> — مسح كل الأطوال.</li>
+          <li><kbd>D</kbd> — روح للرسم.</li>
+        </ul>
+        <p style="font-size:13px;color:var(--dim);margin:12px 0 0">القياسات الميدانية أدق من الحساب، ولو القطعة غير منتظمة خالص قِسها لمساح.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrapm2 fgrid">
+    <div>
+      <div class="fname">Eng Amer Karim · <b>AK125</b></div>
+      <div class="fmeta">مساحة — حاسبة مساحة قطعة أرض · 2026</div>
+    </div>
+    <nav>
+      <a href="#calc">الحاسبة</a>
+      <a href="#draw">الرسم</a>
+      <a href="#guide">القواعد</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة الذاتية</a>
+    </nav>
+  </div>
+</footer>
+<div class="toastm2" id="toastm2" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+  var QIRAT = 175.035;
+  var FEDDAN = 4200.83;
+  var state = { mode:"quad", a:"20", b:"30", c:"20", d:"30", e:"36.0555" };
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- audio ---------- */
+  var actx = null, soundOn = false;
+  function beep(freq, dur, type, vol){
+    if(!soundOn) return;
+    try{
+      if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(vol || 0.07, actx.currentTime + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur + 0.02);
+    }catch(e){}
+  }
+  $("sndBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    this.textContent = soundOn ? "🔊 الصوت" : "🔇 الصوت";
+    if(soundOn) beep(640, 0.12, "triangle");
+  });
+  var toastT = null;
+  function toast(msg){
+    var t = $("toastm2"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2300);
+  }
+
+  /* ---------- math ---------- */
+  function num(v){
+    var s = String(v == null ? "" : v).replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+    s = s.replace(/[,\s]/g, "");
+    if(s === "" || s === ".") return 0;
+    var n = Number(s);
+    return isFinite(n) ? Math.abs(n) : 0;
+  }
+  function r2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function heron(a, b, c){
+    if(a <= 0 || b <= 0 || c <= 0) return NaN;
+    if(a + b <= c || a + c <= b || b + c <= a) return NaN;
+    var s = (a + b + c) / 2;
+    var v = s * (s - a) * (s - b) * (s - c);
+    return v > 0 ? Math.sqrt(v) : NaN;
+  }
+  function calcQuad(a, b, c, d, e){
+    var t1 = heron(a, b, e), t2 = heron(c, d, e);
+    if(isNaN(t1) || isNaN(t2)) return { ok:false, error:"القياسات مش مكوّنة شكل هندسي صحيح — راجع الأطوال والقطر." };
+    return { ok:true, area: t1 + t2, tri1: t1, tri2: t2 };
+  }
+  function calcTri(a, b, c){
+    var t = heron(a, b, c);
+    if(isNaN(t)) return { ok:false, error:"مثلث بأضلاع " + a + " و" + b + " و" + c + " مستحيل — أي ضلع لازم يكون أصغر من مجموع التانيين." };
+    return { ok:true, area:t, tri1:t, tri2:0 };
+  }
+  function convert(m2){
+    return { m2: r2(m2), qirat: r2(m2 / QIRAT), feddan: r2(m2 / FEDDAN) };
+  }
+  function solve(input){
+    input = input || state;
+    var a = num(input.a), b = num(input.b), c = num(input.c), d = num(input.d), e = num(input.e);
+    var res = input.mode === "tri" ? calcTri(a, b, c) : calcQuad(a, b, c, d, e);
+    if(!res.ok) return { ok:false, error:res.error, mode:input.mode, sides:{a:a,b:b,c:c,d:d,e:e} };
+    var u = convert(res.area);
+    return { ok:true, mode:input.mode, sides:{a:a,b:b,c:c,d:d,e:e}, tri1: r2(res.tri1), tri2: r2(res.tri2), m2: u.m2, qirat: u.qirat, feddan: u.feddan };
+  }
+
+  /* ---------- drawing ---------- */
+  function circleHit(x1, y1, r1, x2, y2, r2_){
+    var dx = x2 - x1, dy = y2 - y1;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if(dist === 0 || dist > r1 + r2_ || dist < Math.abs(r1 - r2_)) return null;
+    var a = (r1 * r1 - r2_ * r2_ + dist * dist) / (2 * dist);
+    var h2 = r1 * r1 - a * a;
+    if(h2 < 0) return null;
+    var h = Math.sqrt(h2);
+    var mx = x1 + a * dx / dist, my = y1 + a * dy / dist;
+    return [
+      { x: mx + h * dy / dist, y: my - h * dx / dist },
+      { x: mx - h * dy / dist, y: my + h * dx / dist }
+    ];
+  }
+  function buildPoints(sides, mode){
+    var a = sides.a, b = sides.b, c = sides.c, d = sides.d, e = sides.e;
+    var A = { x:0, y:0 }, B = { x:a, y:0 };
+    if(mode === "tri"){
+      var pt = circleHit(A.x, A.y, c, B.x, B.y, b);
+      if(!pt) return null;
+      return [A, B, pt[0]];
+    }
+    var pc = circleHit(A.x, A.y, e, B.x, B.y, b);
+    if(!pc) return null;
+    var C = pc[0];
+    var pd = circleHit(C.x, C.y, c, A.x, A.y, d);
+    if(!pd) return null;
+    return [A, B, C, pd[0]];
+  }
+  function draw(){
+    var s = solve();
+    var stage = $("stage2");
+    if(!s.ok){
+      stage.innerHTML = '<div style="color:#fecaca;font-size:13.5px;font-weight:700;padding:16px;text-align:center">' + s.error + '</div>';
+      $("drawTitle").textContent = "الرسم";
+      $("drawHint").textContent = "القياسات الحالية مش مكوّنة شكل صحيح، فمفيش رسم.";
+      return;
+    }
+    var pts = buildPoints(s.sides, s.mode);
+    if(!pts){
+      stage.innerHTML = '<div style="color:#fecaca;font-size:13.5px;font-weight:700;padding:16px;text-align:center">مش قادر أرسم الشكل بالأطوال دي.</div>';
+      return;
+    }
+    var W = 460, H = 260, pad = 34;
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    pts.forEach(function(p){
+      if(p.x < minX) minX = p.x; if(p.x > maxX) maxX = p.x;
+      if(p.y < minY) minY = p.y; if(p.y > maxY) maxY = p.y;
+    });
+    var w = maxX - minX, h = maxY - minY;
+    var k = Math.min((W - pad * 2) / (w || 1), (H - pad * 2) / (h || 1));
+    var ox = (W - w * k) / 2, oy = (H - h * k) / 2;
+    var mapped = pts.map(function(p){ return { x: ox + (p.x - minX) * k, y: H - oy - (p.y - minY) * k }; });
+    var poly = mapped.map(function(p){ return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="رسم القطعة">';
+    svg += '<polygon points="' + poly + '" fill="rgba(74,222,128,.10)" stroke="#4ade80" stroke-width="2.5" stroke-linejoin="round"/>';
+    if(s.mode === "quad" && mapped.length === 4){
+      svg += '<line x1="' + mapped[0].x.toFixed(1) + '" y1="' + mapped[0].y.toFixed(1) + '" x2="' + mapped[2].x.toFixed(1) + '" y2="' + mapped[2].y.toFixed(1) +
+        '" stroke="rgba(232,217,168,.55)" stroke-width="1.5" stroke-dasharray="6 5"/>';
+    }
+    mapped.forEach(function(p, i){
+      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4" fill="#e8d9a8"/>';
+      svg += '<text x="' + (p.x + 8).toFixed(1) + '" y="' + (p.y - 8).toFixed(1) + '" fill="#9dbdb1" font-size="11" font-family="monospace">' +
+        (s.mode === "tri" ? ["A","B","C"][i] : ["A","B","C","D"][i]) + '</text>';
+    });
+    svg += '<text x="' + (W / 2) + '" y="' + (H - 8) + '" fill="#a7f3c6" font-size="12" font-family="monospace" text-anchor="middle">' +
+      s.m2.toFixed(2) + " m² = " + s.qirat.toFixed(2) + " قيراط</text>";
+    svg += '</svg>';
+    stage.innerHTML = svg;
+    $("drawTitle").textContent = (s.mode === "tri" ? "قطعة مثلثة" : "قطعة رباعية") + " — " + s.m2.toFixed(2) + " م²";
+    $("drawHint").textContent = "الخط الأخضر = الأضلاع" + (s.mode === "quad" ? "، والمنقّط = القطر (" + s.sides.e + " م)." : ".");
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var s = solve();
+    var err = $("errBox");
+    if(!s.ok){
+      err.classList.add("on"); err.textContent = s.error;
+      $("vM2").textContent = "—"; $("vQ").textContent = "—"; $("vF").textContent = "—";
+      $("vM2Sub").textContent = "مش قادر أحسب بالقياسات دي";
+    } else {
+      err.classList.remove("on");
+      $("vM2").textContent = s.m2.toFixed(2);
+      $("vQ").textContent = s.qirat.toFixed(2);
+      $("vF").textContent = s.feddan.toFixed(3);
+      $("vM2Sub").textContent = s.mode === "quad"
+        ? "مثلثين: " + s.tri1.toFixed(2) + " + " + s.tri2.toFixed(2)
+        : "مثلث واحد بقانون هيرون";
+    }
+    $("sdWrap").classList.toggle("off", state.mode === "tri");
+    $("seWrap").classList.toggle("off", state.mode === "tri");
+    $("hintLine").innerHTML = state.mode === "quad"
+      ? "القطر بيفصل القطعة لمثلثين، ومساحة كل مثلث بتتحسب بقانون هيرون. القيراط الحالي: <b>" + QIRAT + "</b> م²"
+      : "مثلث بثلاث أطوال — مفيش قطر. القيراط الحالي: <b>" + QIRAT + "</b> م²";
+    Array.prototype.forEach.call(document.querySelectorAll(".mbtn"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-mode") === state.mode);
+    });
+    draw();
+  }
+
+  /* ---------- events ---------- */
+  $("modes").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("[data-mode]") : null;
+    if(!b) return;
+    state.mode = b.getAttribute("data-mode");
+    render(); save(); beep(620, 0.08);
+  });
+  [["sa","a"],["sb","b"],["sc","c"],["sd","d"],["se","e"]].forEach(function(pair){
+    $(pair[0]).addEventListener("input", function(){
+      state[pair[1]] = this.value; render(); save();
+    });
+  });
+
+  document.addEventListener("keydown", function(ev){
+    var tag = (ev.target && ev.target.tagName || "").toLowerCase();
+    if(tag === "input" || tag === "textarea") return;
+    if(ev.key === "q" || ev.key === "Q"){ state.mode = "quad"; render(); save(); }
+    else if(ev.key === "t" || ev.key === "T"){ state.mode = "tri"; render(); save(); }
+    else if(ev.key === "r" || ev.key === "R"){
+      state.a = state.b = state.c = state.d = state.e = "";
+      ["sa","sb","sc","sd","se"].forEach(function(id){ $(id).value = ""; });
+      render(); save(); beep(300, 0.1); toast("الأطوال اتمسحت");
+    } else if(ev.key === "d" || ev.key === "D"){
+      document.querySelector("#draw").scrollIntoView({ block:"start" });
+    }
+  });
+
+  /* ---------- persist ---------- */
+  var KEY = "mesaha.v1";
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function load(){
+    try{
+      var o = JSON.parse(localStorage.getItem(KEY) || "null");
+      if(!o) return;
+      if(o.mode === "quad" || o.mode === "tri") state.mode = o.mode;
+      ["a","b","c","d","e"].forEach(function(k){ if(typeof o[k] === "string") state[k] = o[k]; });
+    }catch(e){}
+  }
+
+  /* ---------- public hook ---------- */
+  window.__mesaha = {
+    heron: function(a, b, c){ var v = heron(Number(a), Number(b), Number(c)); return isNaN(v) ? null : r2(v); },
+    quad: function(a, b, c, d, e){
+      var r = calcQuad(Number(a), Number(b), Number(c), Number(d), Number(e));
+      return r.ok ? { area: r2(r.area), tri1: r2(r.tri1), tri2: r2(r.tri2) } : { ok:false, error:r.error };
+    },
+    calc: function(input){ return solve(input); },
+    set: function(input){
+      if(input && input.mode) state.mode = input.mode;
+      ["a","b","c","d","e"].forEach(function(k){
+        if(input && input[k] !== undefined){ state[k] = String(input[k]); $(k === "a" ? "sa" : k === "b" ? "sb" : k === "c" ? "sc" : k === "d" ? "sd" : "se").value = state[k]; }
+      });
+      render(); save();
+      return solve();
+    },
+    units: function(){ return { qirat: QIRAT, feddan: FEDDAN, sahm: r2(QIRAT / 24) }; },
+    report: function(){ return solve(); },
+    version: "1.0"
+  };
+
+  /* ---------- boot ---------- */
+  load();
+  $("sa").value = state.a; $("sb").value = state.b; $("sc").value = state.c;
+  $("sd").value = state.d; $("se").value = state.e;
+  render();
+  window.addEventListener("beforeunload", save);
+})();
+</script>
+</body>
+</html>
